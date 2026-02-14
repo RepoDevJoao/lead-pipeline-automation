@@ -64,7 +64,7 @@ Aguarde os containers subirem (~30 segundos) e acesse:
 | API (documentação) | http://localhost:8000/docs |
 | n8n (interface visual) | http://localhost:5678 |
 
-Login do n8n: `Admin@1234`
+Login do n8n: `admin`
 
 ---
 
@@ -142,7 +142,8 @@ lead-pipeline-automation/
 ├── database/
 │   └── init.sql             # Criação das tabelas + dados de exemplo
 └── n8n/
-    ├── workflow.json         # Workflows exportados
+    ├── workflow_boas_vindas.json         # Workflows exportados
+    ├── workflow_relatorio_diario.json         # Workflows exportados
     └── README.md
 ```
 

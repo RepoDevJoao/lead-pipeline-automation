@@ -2,8 +2,6 @@
 
 Esta pasta contém os workflows exportados do n8n.
 
-## workflow.json
-
 Os arquivos serão gerados após configurar o n8n pela interface.
 Para importar: n8n > Menu > Import Workflow > selecione o arquivo.
 
