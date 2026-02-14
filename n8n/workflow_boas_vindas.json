@@ -1,0 +1,72 @@
+{
+  "name": "Boas-vindas",
+  "nodes": [
+    {
+      "parameters": {
+        "fromEmail": "joaovitorcoelho2024@gmail.com",
+        "toEmail": "={{ $json.body.email }}",
+        "subject": "=Olá, {{ $json.body.nome }}! Recebemos seu contato 🎉",
+        "html": "=<h2>Olá, {{ $json.body.nome }}! 👋</h2>\n\n<p>Recebemos seu contato e ficamos felizes com seu interesse em <strong>{{ $json.body.interesse }}</strong>.</p>\n\n<p>Sua solicitação foi registrada e em breve nossa equipe entrará em contato.</p>\n\n<ul>\n  <li><strong>Nome:</strong> {{ $json.body.nome }}</li>\n  <li><strong>Interesse:</strong> {{ $json.body.interesse }}</li>\n  <li><strong>Classificação:</strong> {{ $json.body.classificacao }}</li>\n</ul>\n\n<p>Até breve!</p>\n<p><strong>Equipe 4blue</strong></p>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        208,
+        0
+      ],
+      "id": "82e9a6fa-16c8-45c9-9cf6-40423316e3fe",
+      "name": "Send an Email",
+      "webhookId": "4f9f0d68-e22e-4e59-b4d7-08daac3a8f5e",
+      "credentials": {
+        "smtp": {
+          "id": "gFoJ21HL53i4XUZj",
+          "name": "SMTP account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "novo-lead",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -208,
+        0
+      ],
+      "id": "af88debb-c8bf-45d6-b084-7416a03f4906",
+      "name": "Webhook",
+      "webhookId": "f461b1d7-5d0d-48ff-9b1b-798855995346"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Send an Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "4ca3aa2c-427f-44d6-a553-6f7d124c9a7e",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "80de02d19db3b7670e7026eef340b2ec7f9472587d0f6bff0d080d242208c0ce"
+  },
+  "id": "8qOWuCmZVgXpInra",
+  "tags": []
+}

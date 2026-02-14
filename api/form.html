@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fale com um Consultor | 4blue</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #f0f4f8;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.1);
+            padding: 2.5rem;
+            max-width: 480px;
+            width: 100%;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #1a73e8;
+            margin-bottom: 0.5rem;
+        }
+
+        h1 {
+            font-size: 1.1rem;
+            color: #555;
+            font-weight: 400;
+            margin-bottom: 2rem;
+        }
+
+        label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 0.3rem;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1.5px solid #ddd;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            margin-bottom: 1.2rem;
+            transition: border-color 0.2s;
+            font-family: inherit;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #1a73e8;
+        }
+
+        textarea { resize: vertical; min-height: 80px; }
+
+        button {
+            width: 100%;
+            padding: 0.9rem;
+            background: #1a73e8;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        button:hover { background: #1558b0; }
+        button:disabled { background: #aaa; cursor: not-allowed; }
+
+        #resultado {
+            display: none;
+            margin-top: 1.5rem;
+            padding: 1rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            text-align: center;
+        }
+
+        .sucesso { background: #e6f4ea; color: #1e7e34; border: 1px solid #a8d5b0; }
+        .erro { background: #fdecea; color: #c0392b; border: 1px solid #f5a8a0; }
+
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-top: 0.5rem;
+        }
+        .quente { background: #ff6b35; color: white; }
+        .morno  { background: #ffc107; color: #333; }
+        .frio   { background: #90caf9; color: #333; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="logo">4blue</div>
+        <h1>Preencha o formulário e entraremos em contato</h1>
+
+        <div id="form-container">
+            <label for="nome">Nome completo *</label>
+            <input type="text" id="nome" placeholder="Seu nome" required>
+
+            <label for="email">E-mail *</label>
+            <input type="email" id="email" placeholder="seu@email.com" required>
+
+            <label for="telefone">Telefone</label>
+            <input type="tel" id="telefone" placeholder="(11) 99999-0000">
+
+            <label for="interesse">Qual é o seu interesse? *</label>
+            <select id="interesse" required>
+                <option value="">Selecione...</option>
+                <option value="consultoria">Consultoria financeira</option>
+                <option value="curso">Cursos e treinamentos</option>
+                <option value="informacao">Só quero mais informações</option>
+            </select>
+
+            <label for="mensagem">Mensagem (opcional)</label>
+            <textarea id="mensagem" placeholder="Conte um pouco sobre sua situação..."></textarea>
+
+            <button id="btn-enviar" onclick="enviarLead()">Quero ser contactado</button>
+        </div>
+
+        <div id="resultado"></div>
+    </div>
+
+    <script>
+        async function enviarLead() {
+            const btn = document.getElementById('btn-enviar');
+            const resultado = document.getElementById('resultado');
+
+            const nome = document.getElementById('nome').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const interesse = document.getElementById('interesse').value;
+
+            if (!nome || !email || !interesse) {
+                resultado.style.display = 'block';
+                resultado.className = 'erro';
+                resultado.innerHTML = '⚠️ Preencha os campos obrigatórios (nome, e-mail e interesse).';
+                return;
+            }
+
+            btn.disabled = true;
+            btn.textContent = 'Enviando...';
+
+            const payload = {
+                nome,
+                email,
+                telefone: document.getElementById('telefone').value.trim() || null,
+                interesse,
+                mensagem: document.getElementById('mensagem').value.trim() || null
+            };
+
+            try {
+                const response = await fetch('/leads', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    document.getElementById('form-container').style.display = 'none';
+                    resultado.style.display = 'block';
+                    resultado.className = 'sucesso';
+                    resultado.innerHTML = `
+                        ✅ <strong>Cadastro realizado!</strong><br>
+                        Olá, <strong>${data.nome}</strong>! Entraremos em contato em breve.<br>
+                        <span class="badge ${data.classificacao}">${data.classificacao.toUpperCase()}</span>
+                    `;
+                } else {
+                    throw new Error(data.detail || 'Erro ao cadastrar');
+                }
+            } catch (err) {
+                resultado.style.display = 'block';
+                resultado.className = 'erro';
+                resultado.innerHTML = `❌ Erro: ${err.message}`;
+                btn.disabled = false;
+                btn.textContent = 'Quero ser contactado';
+            }
+        }
+    </script>
+</body>
+</html>
