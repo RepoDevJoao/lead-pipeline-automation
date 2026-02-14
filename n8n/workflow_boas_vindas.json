@@ -6,7 +6,7 @@
         "fromEmail": "joaovitorcoelho2024@gmail.com",
         "toEmail": "={{ $json.body.email }}",
         "subject": "=Olá, {{ $json.body.nome }}! Recebemos seu contato 🎉",
-        "html": "=<h2>Olá, {{ $json.body.nome }}! 👋</h2>\n\n<p>Recebemos seu contato e ficamos felizes com seu interesse em <strong>{{ $json.body.interesse }}</strong>.</p>\n\n<p>Sua solicitação foi registrada e em breve nossa equipe entrará em contato.</p>\n\n<ul>\n  <li><strong>Nome:</strong> {{ $json.body.nome }}</li>\n  <li><strong>Interesse:</strong> {{ $json.body.interesse }}</li>\n  <li><strong>Classificação:</strong> {{ $json.body.classificacao }}</li>\n</ul>\n\n<p>Até breve!</p>\n<p><strong>Equipe 4blue</strong></p>",
+        "html": "=<h2>Olá, {{ $json.body.nome }}! 👋</h2>\n\n<p>Recebemos seu contato e ficamos felizes com seu interesse em <strong>{{ $json.body.interesse }}</strong>.</p>\n\n<p>Sua solicitação foi registrada e em breve nossa equipe entrará em contato.</p>\n\n<ul>\n  <li><strong>Nome:</strong> {{ $json.body.nome }}</li>\n  <li><strong>Interesse:</strong> {{ $json.body.interesse }}</li>\n  <li><strong>Classificação:</strong> {{ $json.body.classificacao }}</li>\n</ul>\n\n<p>Até breve!</p>\n<p><strong>Equipe</strong></p>",
         "options": {}
       },
       "type": "n8n-nodes-base.emailSend",
